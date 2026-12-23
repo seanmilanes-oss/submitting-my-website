@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeBot | Intelligent Robotics Advocacy</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1220;
+            color: #e8eef7;
+            line-height: 1.7;
+        }
+
+        /* NAVIGATION */
+        header {
+            background: #111c2e;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #263950;
+        }
+
+        .logo {
+            color: #38bdf8;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding: 70px 8%;
+            background:
+                linear-gradient(90deg, rgba(11,18,32,.96),
+                rgba(11,18,32,.65)),
+                url("https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #cbd5e1;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            color: #38bdf8;
+            font-weight: bold;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #0284c7;
+            color: white;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #0369a1;
+            transform: translateY(-3px);
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 34px;
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #94a3b8;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #111c2e;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        /* ROBOTICS APPLICATIONS */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #16243a;
+            border: 1px solid #263950;
+            border-radius: 12px;
+            padding: 28px;
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            border-color: #38bdf8;
+        }
+
+        .card .icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #38bdf8;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        /* BENEFITS */
+        .benefits {
+            background: #111c2e;
+        }
+
+        .benefit-list {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            margin-bottom: 28px;
+            padding: 20px;
+            background: #16243a;
+            border-radius: 10px;
+        }
+
+        .benefit-item .icon {
+            font-size: 30px;
+        }
+
+        .benefit-item h3 {
+            color: #38bdf8;
+        }
+
+        .benefit-item p {
+            color: #cbd5e1;
+        }
+
+        /* ROLE OF ECE */
+        .ece-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .ece-content img {
+            width: 100%;
+            border-radius: 12px;
+            border: 1px solid #263950;
+        }
+
+        .ece-content h3 {
+            color: #38bdf8;
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .ece-content p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        /* ADVOCACY */
+        .advocacy {
+            text-align: center;
+            background: linear-gradient(135deg, #075985, #111c2e);
+        }
+
+        .advocacy h2 {
+            font-size: 34px;
+            margin-bottom: 20px;
+        }
+
+        .advocacy p {
+            max-width: 750px;
+            margin: auto auto 25px;
+            color: #e0f2fe;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #070d18;
+            text-align: center;
+            padding: 30px 8%;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #38bdf8;
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                margin: 0;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+
+            .ece-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header>
+    <div class="logo">⚙ SAFEBOT</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#applications">Applications</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#ece">ECE Connection</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="tag">ECE ADVOCACY • INDUSTRIAL INNOVATION</div>
+
+        <h1>
+            Engineering a <span>Safer Workplace</span>
+            Through Intelligent Robotics
+        </h1>
+
+        <p>
+            Promoting the use of intelligent robotic technologies
+            to reduce workplace hazards, protect workers, and
+            improve industrial operations through innovation
+            in Electronics and Communications Engineering.
+        </p>
+
+        <a href="#about" class="btn">Explore Our Advocacy →</a>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <div class="section-title">
+        <h2>About Our Advocacy</h2>
+        <p>Technology with a purpose: Protecting people through innovation.</p>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            Industrial workplaces often involve dangerous tasks,
+            including handling hazardous materials, working in
+            extreme temperatures, inspecting confined spaces,
+            and operating heavy machinery.
+        </p>
+
+        <br>
+
+        <p>
+            Robotics provides an innovative way to address these
+            challenges. By integrating intelligent machines,
+            electronic sensors, communication systems, and
+            automation, industries can assign high-risk tasks
+            to robotic systems while reducing workers' exposure
+            to hazardous environments.
+        </p>
+
+        <br>
+
+        <p>
+            Our advocacy promotes responsible technological
+            development that prioritizes human safety,
+            productivity, and sustainable industrial progress.
+        </p>
+
+    </div>
+</section>
+
+<!-- APPLICATIONS -->
+<section id="applications">
+
+    <div class="section-title">
+        <h2>Robotics in Hazardous Industries</h2>
+        <p>Discover how intelligent robots can help protect workers.</p>
+    </div>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🤖</div>
+            <h3>Industrial Inspection Robots</h3>
+            <p>
+                Robotic systems designed to inspect dangerous
+                industrial areas, equipment, and hard-to-reach
+                locations without requiring workers to enter
+                those environments.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🏭</div>
+            <h3>Automated Manufacturing</h3>
+            <p>
+                Automated machines perform repetitive and
+                physically demanding industrial tasks,
+                helping improve consistency and reduce
+                unnecessary worker exposure.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🌡️</div>
+            <h3>Environmental Monitoring Robots</h3>
+            <p>
+                Robots equipped with electronic sensors
+                monitor environmental conditions such as
+                temperature, air quality, and the presence
+                of certain hazardous substances.
+            </p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎮</div>
+            <h3>Remote-Controlled Robotics</h3>
+            <p>
+                Remote-operated robotic systems allow
+                trained personnel to supervise tasks
+                from a safer location.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits" id="benefits">
+
+    <div class="section-title">
+        <h2>Why Intelligent Robotics Matters</h2>
+        <p>Building industries that value both innovation and human life.</p>
+    </div>
+
+    <div class="benefit-list">
+
+        <div class="benefit-item">
+            <div class="icon">🛡️</div>
+            <div>
+                <h3>Improved Worker Safety</h3>
+                <p>
+                    Reduces the need for workers to perform
+                    certain dangerous tasks directly.
+                </p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <div class="icon">⚡</div>
+            <div>
+                <h3>Increased Efficiency</h3>
+                <p>
+                    Helps industries perform repetitive
+                    operations with greater consistency
+                    and efficiency.
+                </p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <div class="icon">🎯</div>
+            <div>
+                <h3>Greater Accuracy</h3>
+                <p>
+                    Intelligent robotic systems can assist
+                    with precise inspection, monitoring,
+                    and manufacturing processes.
+                </p>
+            </div>
+        </div>
+
+        <div class="benefit-item">
+            <div class="icon">🌍</div>
+            <div>
+                <h3>Industrial Innovation</h3>
+                <p>
+                    Encourages the development of modern
+                    technologies that support safer and
+                    more responsible industrial practices.
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ECE CONNECTION -->
+<section id="ece">
+
+    <div class="section-title">
+        <h2>The Role of ECE in Intelligent Robotics</h2>
+        <p>Electronics and Communications Engineering drives robotic innovation.</p>
+    </div>
+
+    <div class="ece-content">
+
+        <div>
+            <h3>Connecting Engineering and Robotics</h3>
+
+            <p>
+                Electronics and Communications Engineering
+                plays an important role in developing
+                intelligent robotic systems.
+            </p>
+
+            <p>
+                Electronic circuits, sensors, microcontrollers,
+                embedded systems, wireless communication,
+                and signal processing allow robots to detect
+                their surroundings, exchange information,
+                and respond to programmed commands.
+            </p>
+
+            <p>
+                Through ECE, engineers can contribute to
+                the creation of robotic technologies that
+                support industrial safety and technological
+                advancement.
+            </p>
+        </div>
+
+        <img
+            src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1000&q=80"
+            alt="Engineering and industrial technology"
+        >
+
+    </div>
+</section>
+
+<!-- ADVOCACY -->
+<section class="advocacy">
+
+    <h2>Innovation That Protects Lives</h2>
+
+    <p>
+        The future of industrial work should not only be
+        measured by productivity, but also by how well
+        it protects the people behind every operation.
+        Let us support intelligent robotics and responsible
+        engineering for safer workplaces.
+    </p>
+
+    <a href="#home" class="btn">Back to Top ↑</a>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <p><span>SAFEBOT</span> | ECE Advocacy Project</p>
+
+    <p>
+        Engineering a Safer Workplace Through Intelligent Robotics
+    </p>
+
+    <p>© 2026 | Technology • Innovation • Safety</p>
+
+</footer>
+
+</body>
+</html>
